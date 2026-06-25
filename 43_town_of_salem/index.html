@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Town of Salem</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ================= KURULUM ================= -->
+    <section id="setup-screen" class="screen active">
+      <header class="brand">
+        <h1>TOWN<span>of</span>SALEM</h1>
+        <p class="tagline">Kasaba · Mafya · Tarafsızlar. Entrikalı 3 kamplı anlatıcı.</p>
+      </header>
+
+      <div class="card">
+        <h2>Oyuncular</h2>
+        <div id="players-list" class="players-list"></div>
+        <button id="add-player-btn" class="btn btn-ghost">+ Oyuncu Ekle</button>
+      </div>
+
+      <div class="card">
+        <h2>Roller (opsiyonel)</h2>
+        <p class="muted small">Kasaba çekirdeği (Zindancı, Doktor, Dedektif) hep eklenir. Aşağıdakileri sen seç:</p>
+        <label class="check-row"><input type="checkbox" id="r-muhbir" checked /> <span>🕵️ Mafya Muhbiri — gece tam rolü öğrenir</span></label>
+        <label class="check-row"><input type="checkbox" id="r-serikatil" checked /> <span>🔪 Seri Katil — tek başına kazanmaya çalışır</span></label>
+        <label class="check-row"><input type="checkbox" id="r-infazci" checked /> <span>⚖️ İnfazcı — hedefini astırırsa kazanır</span></label>
+        <label class="check-row"><input type="checkbox" id="r-soytari" checked /> <span>🤡 Soytarı — kendini astırırsa kazanır</span></label>
+        <p class="role-summary" id="role-summary"></p>
+      </div>
+
+      <button id="start-game-btn" class="btn btn-primary btn-lg">Rolleri Dağıt</button>
+    </section>
+
+    <!-- ================= ROL GÖSTERME ================= -->
+    <section id="reveal-screen" class="screen">
+      <div class="card center">
+        <p class="muted">Telefonu sıradaki oyuncuya ver</p>
+        <h2 id="reveal-player" class="big-name">Oyuncu</h2>
+        <div id="role-card" class="role-card hidden-role">
+          <div class="role-front">Rolünü görmek için <b>basılı tut</b></div>
+          <div class="role-back">
+            <div class="role-emoji" id="role-emoji">🎭</div>
+            <div class="role-title" id="role-title">Rol</div>
+            <div class="role-team" id="role-team"></div>
+            <div class="role-desc" id="role-desc"></div>
+            <div class="role-extra" id="role-extra"></div>
+          </div>
+        </div>
+        <button id="reveal-next-btn" class="btn btn-primary btn-lg">Gördüm, Sıradaki</button>
+      </div>
+    </section>
+
+    <!-- ================= FAZ GEÇİŞ ================= -->
+    <section id="phase-screen" class="screen">
+      <div class="card center">
+        <div class="phase-icon" id="phase-icon">🌙</div>
+        <h2 id="phase-title">Gece</h2>
+        <div class="phase-text" id="phase-text"></div>
+        <button id="phase-next-btn" class="btn btn-primary btn-lg">Devam</button>
+      </div>
+    </section>
+
+    <!-- ================= AKSİYON ================= -->
+    <section id="action-screen" class="screen">
+      <div class="action-head">
+        <div class="phase-icon small" id="action-icon">🎭</div>
+        <h2 id="action-title">Rol</h2>
+        <p class="muted" id="action-text"></p>
+      </div>
+      <div class="pick-grid" id="pick-grid"></div>
+      <button id="action-skip-btn" class="btn btn-ghost">Atla / kimseyi seçme</button>
+      <button id="action-confirm-btn" class="btn btn-primary btn-lg" disabled>Onayla</button>
+    </section>
+
+    <!-- ================= ÖZEL SONUÇ (gizli) ================= -->
+    <section id="result-screen" class="screen">
+      <div class="card center">
+        <p class="muted">Telefonu <b id="result-owner">oyuncu</b>'ya ver</p>
+        <h2 id="result-heading">Sonuç</h2>
+        <div id="result-card" class="role-card hidden-role">
+          <div class="role-front">Sonucu görmek için <b>basılı tut</b></div>
+          <div class="role-back">
+            <div class="role-emoji" id="result-emoji">❓</div>
+            <div class="role-title" id="result-target">—</div>
+            <div class="role-desc" id="result-verdict"></div>
+          </div>
+        </div>
+        <button id="result-next-btn" class="btn btn-primary btn-lg">Tamam</button>
+      </div>
+    </section>
+
+    <!-- ================= VASİYET DEFTERİ ================= -->
+    <section id="will-screen" class="screen">
+      <div class="action-head">
+        <div class="phase-icon small">📜</div>
+        <h2>Vasiyet Defteri</h2>
+        <p class="muted">Adına dokun, gizlice notunu yaz. Öldüğünde herkese okunur.</p>
+      </div>
+      <div class="pick-grid" id="will-grid"></div>
+      <div id="will-editor" class="will-editor" style="display:none">
+        <p class="will-owner" id="will-owner-label">—</p>
+        <textarea id="will-text" rows="5" placeholder="1. Gece: Ahmet'i kontrol ettim, temiz çıktı..."></textarea>
+        <button id="will-save-btn" class="btn btn-primary">Kaydet ve Kapat</button>
+      </div>
+      <button id="will-done-btn" class="btn btn-pass btn-lg">Herkes Bitirdi → Oylamaya Geç</button>
+    </section>
+
+    <!-- ================= OYLAMA ================= -->
+    <section id="vote-screen" class="screen">
+      <div class="action-head">
+        <div class="phase-icon small">☀️</div>
+        <h2>Oylama</h2>
+        <p class="muted">Tartışın ve asılacak kişiyi seçin.</p>
+      </div>
+      <div class="pick-grid" id="vote-grid"></div>
+      <button id="vote-skip-btn" class="btn btn-ghost">Kimse asılmasın</button>
+      <button id="vote-confirm-btn" class="btn btn-pass btn-lg" disabled>Bu kişiyi as</button>
+    </section>
+
+    <!-- ================= KAZANAN ================= -->
+    <section id="winner-screen" class="screen">
+      <div class="card center">
+        <div class="trophy" id="winner-emoji">🏆</div>
+        <h2 id="winner-name">Kazanan</h2>
+        <p class="muted" id="winner-text"></p>
+        <div class="roster" id="final-roster"></div>
+        <button id="play-again-btn" class="btn btn-primary btn-lg">Aynı Kadroyla Tekrar</button>
+        <button id="back-setup-btn" class="btn btn-ghost">Ayarlara Dön</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

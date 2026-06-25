@@ -1,0 +1,130 @@
+/* ============================================================
+   TOWN OF SALEM - STİL
+   ============================================================ */
+:root {
+  --bg: #0c0d18;
+  --bg2: #15172b;
+  --card: #1d2038;
+  --card-soft: #282c4a;
+  --text: #f3f1ea;
+  --muted: #9a9ab8;
+  --primary: #b8924a;        /* eski-altın */
+  --primary-d: #9a7836;
+  --town: #4a90d9;
+  --mafia: #d9534f;
+  --neutral: #9b59b6;
+  --ok: #2ecc71;
+  --bad: #e74c3c;
+  --day: #f5a623;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1000px 600px at 50% -10%, #2a2440 0%, var(--bg) 60%);
+  color: var(--text); min-height: 100vh; padding: 16px; display: flex; justify-content: center;
+}
+.app { width: 100%; max-width: 580px; }
+.screen { display: none; animation: fadeIn 0.35s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.brand { text-align: center; margin: 10px 0 18px; }
+.brand h1 {
+  font-size: 38px; font-weight: 900; letter-spacing: 2px; line-height: 1;
+  font-family: Georgia, "Times New Roman", serif;
+  background: linear-gradient(135deg, #d9b35a, #b8924a, #8a6d2e);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.brand h1 span { font-size: 22px; font-style: italic; margin: 0 6px; }
+.tagline { color: var(--muted); margin-top: 8px; font-size: 14px; }
+
+.card { background: var(--card); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); border: 1px solid #2a2d4a; }
+.card h2 { font-size: 18px; margin-bottom: 12px; }
+.card.center { text-align: center; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.muted.small { margin-bottom: 8px; line-height: 1.5; }
+
+.players-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.player-row { display: flex; align-items: center; gap: 10px; }
+.player-row input { flex: 1; background: var(--bg2); border: 1px solid #343858; color: var(--text); padding: 12px 14px; border-radius: 12px; font-size: 16px; }
+.player-row input:focus { outline: none; border-color: var(--primary); }
+.btn-remove { background: transparent; border: none; color: var(--bad); font-size: 18px; cursor: pointer; padding: 6px 10px; }
+
+.check-row { display: flex; align-items: center; gap: 10px; padding: 11px 0; color: var(--muted); cursor: pointer; border-bottom: 1px solid #2a2d4a; font-size: 14.5px; }
+.check-row:last-of-type { border-bottom: none; }
+.check-row input { width: 20px; height: 20px; accent-color: var(--primary); flex-shrink: 0; }
+.role-summary { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.role-summary b { color: var(--text); }
+
+.btn { border: none; border-radius: 13px; padding: 14px 20px; font-size: 16px; font-weight: 700; cursor: pointer; transition: transform 0.08s, filter 0.15s; color: #1a1505; width: 100%; margin-bottom: 8px; }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-lg { padding: 18px; font-size: 18px; }
+.btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-d)); color: #1a1505; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-pass { background: linear-gradient(135deg, var(--day), #e67e22); color: #1a1505; }
+.btn-ghost { background: transparent; border: 1px dashed #4a4d6e; color: var(--muted); }
+.btn-ghost:hover { border-color: var(--primary); color: var(--text); }
+
+/* Rol kartı */
+.big-name { font-size: 32px; margin: 8px 0 16px; }
+.role-card { position: relative; min-height: 260px; border-radius: 14px; margin: 0 0 16px; overflow: hidden; user-select: none; }
+.role-card .role-front, .role-card .role-back { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 22px; text-align: center; }
+.role-card .role-front { background: linear-gradient(160deg, #25283f, #1a1c30); color: var(--muted); font-size: 17px; }
+.role-card .role-back { background: linear-gradient(160deg, #2a2540, #38233a); opacity: 0; }
+.role-card.show .role-front { opacity: 0; }
+.role-card.show .role-back { opacity: 1; }
+.role-emoji { font-size: 58px; }
+.role-title { font-size: 26px; font-weight: 900; }
+.role-team { font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 3px 12px; border-radius: 999px; }
+.role-team.town { background: rgba(74,144,217,0.2); color: #7fb4e8; }
+.role-team.mafia { background: rgba(217,83,79,0.2); color: #ef9a97; }
+.role-team.neutral { background: rgba(155,89,182,0.22); color: #c89be0; }
+.role-desc { color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 340px; }
+.role-extra { color: var(--day); font-weight: 700; font-size: 14.5px; }
+
+/* Faz */
+.phase-icon { font-size: 68px; margin-bottom: 6px; }
+.phase-icon.small { font-size: 38px; margin-bottom: 4px; }
+#phase-title { font-size: 28px; margin-bottom: 12px; }
+.phase-text { color: var(--muted); font-size: 15.5px; line-height: 1.7; margin-bottom: 22px; text-align: left; }
+.phase-text b { color: var(--text); }
+.phase-text .dead { color: var(--bad); font-weight: 800; }
+.phase-text .safe { color: var(--ok); font-weight: 800; }
+.phase-text .will { background: var(--bg2); border-left: 3px solid var(--primary); padding: 8px 12px; border-radius: 8px; margin: 8px 0; font-style: italic; white-space: pre-wrap; }
+
+/* Aksiyon / seçim */
+.action-head { text-align: center; margin-bottom: 16px; }
+.action-head h2 { font-size: 23px; margin: 4px 0; }
+.pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+.pick-cell { background: var(--card-soft); border: 2px solid transparent; border-radius: 12px; padding: 16px 10px; font-weight: 700; font-size: 16px; cursor: pointer; text-align: center; transition: transform 0.08s, border-color 0.15s; user-select: none; }
+.pick-cell:active { transform: scale(0.96); }
+.pick-cell.selected { border-color: var(--primary); background: rgba(184,146,74,0.22); }
+
+/* Vasiyet */
+.will-editor { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.will-owner { font-weight: 800; margin-bottom: 10px; }
+#will-text { width: 100%; background: var(--bg2); border: 1px solid #343858; color: var(--text); border-radius: 10px; padding: 12px; font-size: 15px; resize: vertical; font-family: inherit; margin-bottom: 10px; }
+#will-text:focus { outline: none; border-color: var(--primary); }
+
+/* Kazanan / roster */
+.trophy { font-size: 68px; }
+#winner-name { font-size: 28px; margin: 8px 0 4px; }
+.roster { display: flex; flex-direction: column; gap: 8px; margin: 18px 0; text-align: left; }
+.roster-row { background: var(--bg2); padding: 12px 14px; border-radius: 10px; }
+.roster-row.dead { opacity: 0.6; }
+.roster-head { display: flex; justify-content: space-between; }
+.roster-row .r-name { font-weight: 700; }
+.roster-row .r-role { font-size: 13.5px; }
+.roster-row.town .r-role { color: #7fb4e8; }
+.roster-row.mafia .r-role { color: #ef9a97; }
+.roster-row.neutral .r-role { color: #c89be0; }
+.roster-row .r-will { color: var(--muted); font-size: 13px; font-style: italic; margin-top: 6px; white-space: pre-wrap; }
+
+@media (max-width: 480px) {
+  .brand h1 { font-size: 30px; }
+  .role-title { font-size: 22px; }
+}
